@@ -1,0 +1,91 @@
+2026-12-17 23:01:40,115 autopulse.data clean: 30027 -> 28144 rows (118 invalid mileage set to NaN)
+2026-12-17 23:01:40,149 autopulse.train train=23922 test=4222
+2026-12-17 23:03:16,256 autopulse.train fold 0: new MAPE=0.0660  baseline MAPE=0.0816  iters=(409, 1784)  (97s)
+2026-12-17 23:04:35,826 autopulse.train fold 1: new MAPE=0.0708  baseline MAPE=0.0860  iters=(353, 1416)  (176s)
+2026-12-17 23:06:07,941 autopulse.train fold 2: new MAPE=0.0687  baseline MAPE=0.0861  iters=(393, 1509)  (268s)
+2026-12-17 23:07:22,047 autopulse.train fold 3: new MAPE=0.0649  baseline MAPE=0.0807  iters=(711, 1000)  (342s)
+2026-12-17 23:08:53,725 autopulse.train fold 4: new MAPE=0.0659  baseline MAPE=0.0815  iters=(388, 1683)  (434s)
+2026-12-17 23:10:39,874 autopulse.train done in 540s
+{
+  "dataset": {
+    "rows_raw": 30027,
+    "rows_clean": 28144,
+    "duplicates_removed": 1883,
+    "train": 23922,
+    "test": 4222
+  },
+  "cv_5fold_train": {
+    "new_model": {
+      "r2": 0.9517,
+      "r2_log": 0.9831,
+      "mae": 3599.3929,
+      "rmse": 18216.8606,
+      "mape": 0.0673,
+      "median_ape": 0.0378,
+      "within_10pct": 0.8348,
+      "within_20pct": 0.9463,
+      "n": 23922
+    },
+    "new_model_fold_std_mape": 0.0022,
+    "baseline": {
+      "r2": 0.9621,
+      "r2_log": 0.9773,
+      "mae": 3902.7743,
+      "rmse": 16143.2418,
+      "mape": 0.0832,
+      "median_ape": 0.0453,
+      "within_10pct": 0.7759,
+      "within_20pct": 0.9243,
+      "n": 23922
+    },
+    "baseline_fold_std_mape": 0.0024
+  },
+  "test": {
+    "new_model": {
+      "r2": 0.9787,
+      "r2_log": 0.9843,
+      "mae": 3174.5024,
+      "rmse": 11194.3911,
+      "mape": 0.0634,
+      "median_ape": 0.0355,
+      "within_10pct": 0.843,
+      "within_20pct": 0.9462,
+      "n": 4222,
+      "interval_coverage": 0.8115
+    },
+    "baseline_original_notebook": {
+      "r2": 0.9758,
+      "r2_log": 0.9773,
+      "mae": 3504.5437,
+      "rmse": 11926.8777,
+      "mape": 0.0787,
+      "median_ape": 0.0427,
+      "within_10pct": 0.7904,
+      "within_20pct": 0.9268,
+      "n": 4222
+    },
+    "baseline_as_served_by_original_app": {
+      "r2": 0.7064,
+      "r2_log": 0.7313,
+      "mae": 16870.0337,
+      "rmse": 41578.1145,
+      "mape": 0.3097,
+      "median_ape": 0.3091,
+      "within_10pct": 0.1312,
+      "within_20pct": 0.2894,
+      "n": 4222
+    }
+  },
+  "final_iterations": {
+    "lightgbm": 495,
+    "catboost": 1626
+  },
+  "interval": {
+    "coverage_target": 0.8,
+    "log_quantiles": [
+      -0.0856,
+      0.0891
+    ]
+  },
+  "train_seconds": 537.2
+}

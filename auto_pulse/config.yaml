@@ -1,0 +1,41 @@
+# Auto Pulse – pipeline configuration
+data:
+  url: "https://raw.githubusercontent.com/KaiHaVertzz29/Auto-Pulse-Car-Price-Prediction-and-Dynamic-Comparision/refs/heads/main/car_data.csv"
+  local_path: "data/car_data.csv"
+  # Listings are from bonbanh.com scraped in 2023; prices were converted VND -> USD at 0.000042
+  max_valid_mileage_km: 1000000
+  min_price_usd: 1000
+
+split:
+  test_size: 0.15
+  random_state: 42
+  cv_folds: 5
+
+model:
+  # final model = weighted blend of LightGBM and CatBoost trained on log(price)
+  # tuned on a validation split (see README "Experiments")
+  lightgbm:
+    n_estimators: 5000          # upper bound, early stopping picks the real number
+    learning_rate: 0.02
+    num_leaves: 127
+    min_child_samples: 3
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.7
+    cat_smooth: 1
+    cat_l2: 1
+    min_data_per_group: 3
+  catboost:
+    iterations: 4000
+    learning_rate: 0.1
+    depth: 8
+    l2_leaf_reg: 1
+    loss_function: "RMSE"
+  blend_weights: [0.7, 0.3]    # LightGBM, CatBoost
+  interval_coverage: 0.80   # width of the price range shown in the app
+
+artifacts:
+  model_path: "models/price_model.joblib"
+  metadata_path: "models/metadata.json"
+  metrics_path: "reports/metrics.json"
+  figures_dir: "reports/figures"
