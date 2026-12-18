@@ -9,3 +9,4 @@ seaborn
 plost
 gdown
 PyYAML
+catboost
