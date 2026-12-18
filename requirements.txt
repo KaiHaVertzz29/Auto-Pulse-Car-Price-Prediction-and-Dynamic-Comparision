@@ -10,3 +10,4 @@ plost
 gdown
 PyYAML
 catboost
+lightgbm
